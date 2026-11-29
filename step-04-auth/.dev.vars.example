@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars and fill in a real value. Never commit .dev.vars.
+# Generate a secret with:  node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-me-with-48-random-bytes
+# Local development address (production uses the BETTER_AUTH_URL var in wrangler.jsonc)
+BETTER_AUTH_URL=http://localhost:8787
