@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker per step, so earlier steps stay live while they are graded.
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  // The day this step was created. No nodejs_compat flag: Node.js compatibility
+  // is on by default for compatibility dates from 2026-08-04.
+  "compatibility_date": "2026-11-29",
+  "vars": {
+    // The public address of this Worker. Better Auth builds its OAuth issuer and the
+    // /mcp resource URL from it. It is not a secret.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-05.shahzaibimtiazalone.workers.dev",
+    // The Postgres schema this step's tables live in (one Neon database, one schema per step,
+    // so a later step never breaks an earlier one while it is graded).
+    "DB_SCHEMA": "step_05"
+  },
+  // D1 holds auth data only (users, sessions, companies, OAuth clients and tokens).
+  // One auth database is shared by steps 5 to 20, so you sign up once.
+  // Created with: npx wrangler d1 create learn-mcp-auth
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-auth",
+      "database_id": "4fb86f9f-a151-4eb9-be00-e5470f70f062",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Secrets (set with `npx wrangler secret put <NAME>`, never written here):
+  //   BETTER_AUTH_SECRET  signs cookies and encrypts the auth keys
+  //   NEON_URL            the Neon connection string
+  "observability": { "enabled": true }
+}
