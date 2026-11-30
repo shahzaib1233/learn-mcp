@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars and fill in real values. Never commit .dev.vars.
+# Generate a secret with:  node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-me-with-48-random-bytes
+# Local development address (production uses the BETTER_AUTH_URL var in wrangler.jsonc)
+BETTER_AUTH_URL=http://localhost:8787
+# Your Neon connection string (Neon console > Connect). Use a bootcamp-only Neon project.
+NEON_URL=postgresql://user:password@host/dbname?sslmode=require
+# The Postgres schema this step uses
+DB_SCHEMA=step_10
