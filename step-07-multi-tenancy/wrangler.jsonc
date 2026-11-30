@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker per step, so earlier steps stay live while they are graded.
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  // The day this step was created. No nodejs_compat flag: Node.js compatibility
+  // is on by default for compatibility dates from 2026-08-04.
+  "compatibility_date": "2026-11-29",
+  "vars": {
+    // The public address of this Worker. Better Auth builds its OAuth issuer and the
+    // /mcp resource URL from it. It is not a secret.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.shahzaibimtiazalone.workers.dev",
+    // The Postgres schema this step's tables live in (one schema per step, in every tenant database).
+    "DB_SCHEMA": "step_07"
+  },
+  // D1 holds auth data only. One auth database is shared by steps 5 to 20, so you sign up once.
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-auth",
+      "database_id": "4fb86f9f-a151-4eb9-be00-e5470f70f062",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Two Hyperdrive configs, each connecting as the least-privilege role stockroom_app, each with its cache OFF:
+  //   HYPERDRIVE             the SHARED Neon database: every shared-tier company, kept apart by row-level security
+  //   HYPERDRIVE_ENTERPRISE  a DEDICATED Neon database for an enterprise-tier company
+  // The tenant router (src/tenants.ts) picks one per request; no tool knows which. Created with:
+  //   npx wrangler hyperdrive create learn-mcp-step-07 --connection-string=<app role URL, shared db> --caching-disabled
+  //   npx wrangler hyperdrive create learn-mcp-step-07-enterprise --connection-string=<app role URL, dedicated db> --caching-disabled
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "707ca765aedc4d44a6b49a897469388a" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "33c75ef786884dd08db4e5b8d9259ae1" }
+  ],
+  // A small cache for per-company lookups (a company's tier and settings). Every key starts with
+  // org:<orgId>: and is built with tenantKey(). Created with: npx wrangler kv namespace create CACHE
+  "kv_namespaces": [{ "binding": "CACHE", "id": "af3d6efcaa7b4ce4882d4da309ab07a0" }],
+  // Secret (set with `npx wrangler secret put BETTER_AUTH_SECRET`). The Worker holds no database passwords.
+  "observability": { "enabled": true }
+}
