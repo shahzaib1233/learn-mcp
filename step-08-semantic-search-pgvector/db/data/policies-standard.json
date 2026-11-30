@@ -1,0 +1,39 @@
+{
+  "company": "stockroom-demo",
+  "documents": [
+    {
+      "id": "discounts",
+      "title": "Discount policy",
+      "rules": [
+        "Sales reps may give a discount of up to 10% on any order without approval.",
+        "A discount above 10% and up to 20% needs written approval from the sales manager.",
+        "No discount above 20% is ever allowed, whatever the size of the order.",
+        "Orders over 5,000 in total get an extra 2% volume discount on top of the rep's discount.",
+        "Discounts apply to the list price of products and never to delivery charges.",
+        "Clearance products are sold at the clearance price and cannot be discounted further."
+      ]
+    },
+    {
+      "id": "returns",
+      "title": "Returns policy",
+      "rules": [
+        "Customers may return unopened products within 30 days of delivery for a full refund.",
+        "Opened products can be returned within 14 days, and only if they are faulty.",
+        "Perishable goods such as juice and snacks cannot be returned unless they arrived damaged.",
+        "A return needs the original order number, and the refund is paid to the original payment method within 7 days.",
+        "Return shipping is paid by Stockroom when the product was faulty or wrong, and by the customer otherwise."
+      ]
+    },
+    {
+      "id": "credit-terms",
+      "title": "Credit terms",
+      "rules": [
+        "Approved customers pay within 30 days of the invoice date.",
+        "New customers must pay in advance for their first two orders.",
+        "A late payment adds a fee of 1.5% of the unpaid amount for each month it is late.",
+        "Orders are put on hold when an invoice is more than 45 days overdue.",
+        "The credit limit for each customer is set by the finance team and reviewed every 6 months."
+      ]
+    }
+  ]
+}
