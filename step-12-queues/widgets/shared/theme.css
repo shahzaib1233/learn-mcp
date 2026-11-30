@@ -1,0 +1,85 @@
+/*
+ * Shared look for all three widgets.
+ *
+ * The host (Claude or ChatGPT) tells the widget its colours and fonts as CSS variables (--color-text-primary,
+ * --font-sans, ...). Every colour below reads one of those variables and falls back to a plain value, so the
+ * widgets look right in a host that sends none, and in light and dark mode.
+ */
+:root {
+  color-scheme: light dark;
+  --sk-bg: var(--color-background-primary, #ffffff);
+  --sk-bg-soft: var(--color-background-secondary, #f4f5f7);
+  --sk-text: var(--color-text-primary, #14181f);
+  --sk-muted: var(--color-text-secondary, #5b6573);
+  --sk-line: var(--color-border-secondary, #d9dde3);
+  --sk-accent: var(--color-text-info, #1d4ed8);
+  --sk-accent-bg: var(--color-background-info, #e8efff);
+  --sk-danger: var(--color-text-danger, #b42318);
+  --sk-danger-bg: var(--color-background-danger, #fdecea);
+  --sk-ok: var(--color-text-success, #0f7a3d);
+  --sk-ok-bg: var(--color-background-success, #e6f5ec);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sk-bg: var(--color-background-primary, #14181f);
+    --sk-bg-soft: var(--color-background-secondary, #1d232c);
+    --sk-text: var(--color-text-primary, #eef0f3);
+    --sk-muted: var(--color-text-secondary, #a2abb8);
+    --sk-line: var(--color-border-secondary, #2f3743);
+    --sk-accent: var(--color-text-info, #8fb3ff);
+    --sk-accent-bg: var(--color-background-info, #1a2742);
+    --sk-danger: var(--color-text-danger, #ff8a80);
+    --sk-danger-bg: var(--color-background-danger, #3a1d1b);
+    --sk-ok: var(--color-text-success, #6fd69a);
+    --sk-ok-bg: var(--color-background-success, #14301f);
+  }
+}
+:root[data-theme="dark"] {
+  --sk-bg: var(--color-background-primary, #14181f);
+  --sk-bg-soft: var(--color-background-secondary, #1d232c);
+  --sk-text: var(--color-text-primary, #eef0f3);
+  --sk-muted: var(--color-text-secondary, #a2abb8);
+  --sk-line: var(--color-border-secondary, #2f3743);
+  --sk-accent: var(--color-text-info, #8fb3ff);
+  --sk-accent-bg: var(--color-background-info, #1a2742);
+  --sk-danger: var(--color-text-danger, #ff8a80);
+  --sk-danger-bg: var(--color-background-danger, #3a1d1b);
+  --sk-ok: var(--color-text-success, #6fd69a);
+  --sk-ok-bg: var(--color-background-success, #14301f);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  padding: 12px;
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: var(--font-text-md-size, 14px);
+  line-height: 1.45;
+  color: var(--sk-text);
+  background: transparent;
+}
+h2 { margin: 0 0 4px; font-size: var(--font-heading-sm-size, 16px); font-weight: var(--font-weight-semibold, 600); }
+.muted { color: var(--sk-muted); font-size: var(--font-text-sm-size, 13px); }
+.card { border: 1px solid var(--sk-line); border-radius: var(--border-radius-md, 10px); background: var(--sk-bg); overflow: hidden; }
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--sk-line); white-space: nowrap; }
+th { background: var(--sk-bg-soft); color: var(--sk-muted); font-weight: var(--font-weight-medium, 500); font-size: var(--font-text-sm-size, 13px); }
+th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th button:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: 2px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+button.sk {
+  font: inherit; cursor: pointer; padding: 7px 12px; border-radius: var(--border-radius-sm, 8px);
+  border: 1px solid var(--sk-line); background: var(--sk-bg-soft); color: var(--sk-text);
+}
+button.sk.primary { background: var(--sk-accent); color: var(--sk-bg); border-color: var(--sk-accent); font-weight: var(--font-weight-medium, 500); }
+button.sk[aria-pressed="true"] { border-color: var(--sk-accent); color: var(--sk-accent); background: var(--sk-accent-bg); }
+button.sk:disabled { opacity: 0.55; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.banner { padding: 8px 12px; border-radius: var(--border-radius-sm, 8px); margin: 8px 0; }
+.banner.error { background: var(--sk-danger-bg); color: var(--sk-danger); }
+.banner.ok { background: var(--sk-ok-bg); color: var(--sk-ok); }
+.empty { padding: 20px; text-align: center; color: var(--sk-muted); }
+label { display: block; font-size: var(--font-text-sm-size, 13px); color: var(--sk-muted); margin: 10px 0 4px; }
+select, input { font: inherit; color: var(--sk-text); background: var(--sk-bg); border: 1px solid var(--sk-line); border-radius: var(--border-radius-sm, 8px); padding: 7px 9px; max-width: 100%; }
+@media (max-width: 480px) { body { padding: 8px; } th, td { padding: 6px 8px; } }

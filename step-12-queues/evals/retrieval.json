@@ -1,0 +1,17 @@
+{
+  "note": "Twelve questions, six per company. Each says which document and line should be found in the top three, or 'abstain' when the policies do not cover the question. 'standard' is the sample company; 'strict' has lower limits.",
+  "questions": [
+    { "company": "standard", "question": "How much money off can a salesperson offer a customer without asking anyone?", "expect": { "document": "discounts", "line": 1 } },
+    { "company": "standard", "question": "Who has to sign off if we want to give a customer 15% off?", "expect": { "document": "discounts", "line": 2 } },
+    { "company": "standard", "question": "Can a customer send back the juice they bought last week?", "expect": { "document": "returns", "line": 3 } },
+    { "company": "standard", "question": "How many days does an approved customer have to pay an invoice?", "expect": { "document": "credit-terms", "line": 1 } },
+    { "company": "standard", "question": "What happens when an invoice is 50 days overdue?", "expect": { "document": "credit-terms", "line": 4 } },
+    { "company": "standard", "question": "What is the weather like in Karachi today?", "expect": "abstain" },
+    { "company": "strict", "question": "What is the biggest discount a rep can give without asking anyone?", "expect": { "document": "discounts", "line": 1 } },
+    { "company": "strict", "question": "Is a 12% discount ever allowed?", "expect": { "document": "discounts", "line": 3 } },
+    { "company": "strict", "question": "How long do customers have to return an unopened box?", "expect": { "document": "returns", "line": 1 } },
+    { "company": "strict", "question": "How many orders must a new customer pay for in advance?", "expect": { "document": "credit-terms", "line": 2 } },
+    { "company": "strict", "question": "What is the late fee on an unpaid invoice?", "expect": { "document": "credit-terms", "line": 3 } },
+    { "company": "strict", "question": "Who won the cricket match last night?", "expect": "abstain" }
+  ]
+}
