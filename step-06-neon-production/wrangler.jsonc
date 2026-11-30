@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker per step, so earlier steps stay live while they are graded.
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  // The day this step was created. No nodejs_compat flag: Node.js compatibility
+  // is on by default for compatibility dates from 2026-08-04.
+  "compatibility_date": "2026-11-29",
+  "vars": {
+    // The public address of this Worker. Better Auth builds its OAuth issuer and the
+    // /mcp resource URL from it. It is not a secret.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.shahzaibimtiazalone.workers.dev",
+    // The Postgres schema this step's tables live in (one Neon database, one schema per step).
+    "DB_SCHEMA": "step_06"
+  },
+  // D1 holds auth data only. One auth database is shared by steps 5 to 20, so you sign up once.
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-auth",
+      "database_id": "4fb86f9f-a151-4eb9-be00-e5470f70f062",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Hyperdrive keeps warm, pooled connections to Neon, so a tool call does not pay for a new
+  // connection. It connects as the least-privilege role stockroom_app (not the owner), and its query
+  // cache is OFF: a cached answer would not know which company asked.
+  // Created with: npx wrangler hyperdrive create learn-mcp-step-06 --connection-string=<app role URL> --caching-disabled
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "f6dcb522b97c4b0183ded275e9341851" }],
+  // Secret (set with `npx wrangler secret put BETTER_AUTH_SECRET`). The Worker holds NO database
+  // password of its own: Hyperdrive holds the app role's, and the owner's never leaves your machine.
+  "observability": { "enabled": true }
+}
